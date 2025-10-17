@@ -1,0 +1,48 @@
+---
+apiVersion: infrahub.app/v1
+kind: Menu
+spec:
+  data:
+    - namespace: Device
+      name: DeviceManagementMenu
+      label: Device Management
+      icon: mdi:server
+      children:
+        data:
+          - namespace: Device
+            name: DeviceType
+            label: Device Type
+            kind: DcimDeviceType
+            icon: mdi:poll
+          - namespace: Device
+            name: PlatformMenu
+            label: Device Platform
+            children:
+              data:
+                - namespace: Device
+                  name: Platform
+                  label: Platform
+                  kind: DcimPlatform
+                  icon: mdi:application-cog-outline
+                - namespace: Device
+                  name: PlatformVersion
+                  label: Platform Version
+                  kind: DcimPlatformVersion
+                  icon: mdi:application-cog-outline
+
+          - namespace: Device
+            name: NetworkDeviceMenu
+            label: Network Device
+            icon: mdi:server
+            children:
+              data:
+                - namespace: Device
+                  name: Device
+                  label: Device
+                  kind: DcimDevice
+                  icon: mdi:server
+                - name: Interface
+                  namespace: Device
+                  label: Interface
+                  icon: mdi:ethernet
+                  kind: DcimInterface

@@ -1,0 +1,94 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimInterfaceType
+  data:
+    - name: 100base-fx
+      description: 100BASE-FX (10/100ME FIBER)
+    - name: 100base-lfx
+      description: 100BASE-LFX (10/100ME FIBER)
+    - name: 100base-tx
+      description: 100BASE-TX (10/100ME)
+    - name: 100base-t1
+      description: 100BASE-T1 (10/100ME Single Pair)
+    - name: 1000base-t
+      description: 1000BASE-T (1GE)
+    - name: 1000base-sx
+      description: 1000BASE-SX (1GE)
+    - name: 1000base-lx
+      description: 1000BASE-LX (1GE)
+    - name: 1000base-tx
+      description: 1000BASE-TX (1GE)
+    - name: 2.5gbase-t
+      description: 2.5GBASE-T (2.5GE)
+    - name: 5gbase-t
+      description: 5GBASE-T (5GE)
+    - name: 10gbase-t
+      description: 10GBASE-T (10GE)
+    - name: 10gbase-cx4
+      description: 10GBASE-CX4 (10GE)
+    - name: sfp-100me
+      description: SFP (100ME)
+    - name: gbic-1ge
+      description: GBIC (1GE)
+    - name: sfp-1ge
+      description: SFP (1GE)
+    - name: 10gbase-x-sfpp
+      description: SFP+ (10GE)
+    - name: 10gbase-x-xfp
+      description: XFP (10GE)
+    - name: 10gbase-x-xenpak
+      description: XENPAK (10GE)
+    - name: 10gbase-x-x2
+      description: X2 (10GE)
+    - name: 25gbase-x-sfp28
+      description: SFP28 (25GE)
+    - name: 50gbase-x-sfp56
+      description: SFP56 (50GE)
+    - name: 40gbase-x-qsfp-plus
+      description: QSFP+ (40GE)
+    - name: 50gbase-x-qsfp28
+      description: QSFP28 (50GE)
+    - name: cfp-100ge
+      description: CFP (100GE)
+    - name: cfp2-100ge
+      description: CFP2 (100GE)
+    - name: cfp2-200ge
+      description: CFP2 (200GE)
+    - name: cfp2-400ge
+      description: CFP2 (400GE)
+    - name: cfp4-100ge
+      description: CFP4 (100GE)
+    - name: cxp-100ge
+      description: CXP (100GE)
+    - name: cpak-100ge
+      description: Cisco CPAK (100GE)
+    - name: dsfp-100ge
+      description: DSFP (100GE)
+    - name: sfp-dd-100ge
+      description: SFP-DD (100GE)
+    - name: qsfp28-100ge
+      description: QSFP28 (100GE)
+    - name: qsfp-dd-100ge
+      description: QSFP-DD (100GE)
+    - name: qsfp56-200ge
+      description: QSFP56 (200GE)
+    - name: qsfp-dd-200ge
+      description: QSFP-DD (200GE)
+    - name: qsfp112-400ge
+      description: QSFP112 (400GE)
+    - name: qsfp-dd-400ge
+      description: QSFP-DD (400GE)
+    - name: osfp-400ge
+      description: OSFP (400GE)
+    - name: osfp-rhs-400ge
+      description: OSFP-RHS (400GE)
+    - name: cdfp-400ge
+      description: CDFP (400GE)
+    - name: cfp8-400ge
+      description: CFP8 (400GE)
+    - name: qsfp-dd-800ge
+      description: QSFP-DD (800GE)
+    - name: osfp-800ge
+      description: OSFP (800GE)

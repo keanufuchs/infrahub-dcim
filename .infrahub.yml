@@ -1,0 +1,37 @@
+---
+schemas:
+  - schemas
+
+menus:
+  - menus
+
+queries:
+  - name: vpc_interfaces
+    file_path: ./queries/vpc_interfaces.gql
+  - name: epg
+    file_path: ./queries/epg.gql
+
+generator_definitions:
+  - name: vpc_interfaces
+    class_name: VPCInterfacesGenerator
+    file_path: ./generators/vpc_interfaces.py
+    query: vpc_interfaces
+    parameters:
+      id: "id"
+    targets: planned_vpc_interfaces
+    convert_query_response: false
+
+jinja2_transforms:
+  - name: "epg"
+    description: "Template to generate EPG configuration"
+    query: "epg"
+    template_path: "transforms/epg/epg.j2"
+
+artifact_definitions:
+  - name: "EPG Configuration"
+    artifact_name: "epg-config"
+    parameters:
+      id: "id"
+    content_type: "text/plain"
+    targets: "epg_configurations"
+    transformation: "epg"

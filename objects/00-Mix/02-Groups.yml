@@ -1,0 +1,21 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: CoreStandardGroup
+  data:
+    # Devices - Status
+    - name: planned_devices
+    - name: active_devices
+    - name: decomissioned_devices
+    # Devices - Manufacturers
+    - name: arista_devices
+    - name: cisco_devices
+    - name: juniper_devices
+    - name: nokia_devices
+    # ACI Interfaces - Status
+    - name: planned_vpc_interfaces
+    - name: active_vpc_interfaces
+    - name: decomissioned_vpc_interfaces
+    # EPGs
+    - name: epg_configurations

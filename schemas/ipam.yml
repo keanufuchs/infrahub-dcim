@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+
+nodes:
+  # --------------------  IPAM (VLAN, IP Address)  --------------------
+  - name: IPPrefix  # IpamIPPrefix
+    namespace: Ipam
+    include_in_menu: false
+    inherit_from:
+      - BuiltinIPPrefix
+      # - PolicyMatchObject
+    description: IPv4 or IPv6 network
+    icon: mdi:ip-network
+    label: IP Prefix
+    attributes: []
+
+  - name: IPAddress  # IpamIPAddress
+    namespace: Ipam
+    include_in_menu: false
+    inherit_from: [BuiltinIPAddress]
+    description: IP Address
+    icon: mdi:ip-outline
+    label: IP Address
+    relationships:
+      - name: interface
+        peer: InterfaceLayer3
+        optional: true
+        cardinality: one

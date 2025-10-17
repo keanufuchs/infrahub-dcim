@@ -1,0 +1,39 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimDeviceType
+  data:
+    - name: NCS-5508
+      manufacturer: Cisco
+      height: 13
+    - name: Nexus 93180YC-EX
+      manufacturer: Cisco
+      height: 1
+      full_depth: true
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: TemplateDcimDevice
+  data:
+    # Cisco
+    - template_name: cisco-ncs-5508
+      rack_face: front
+      device_type: NCS-5508
+      interfaces: []
+    - template_name: cisco-nexus-93180yc-ex
+      device_type: Nexus 93180YC-EX
+      interfaces:
+        - kind: TemplateInterfacePhysical
+          data:
+            name: Ethernet1/1
+            template_name: Template cisco-nexus-93180yc-ex-1/1
+        - kind: TemplateInterfacePhysical
+          data:
+            name: Ethernet1/2
+            template_name: Template cisco-nexus-93180yc-ex-1/2
+        - kind: TemplateInterfacePhysical
+          data:
+            name: Ethernet1/3
+            template_name: Template cisco-nexus-93180yc-ex-1/3

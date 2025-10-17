@@ -1,0 +1,78 @@
+---
+apiVersion: infrahub.app/v1
+kind: Menu
+spec:
+  data:
+    - namespace: Organization
+      name: MainMenu
+      label: Organization
+      icon: mdi:domain
+      kind: OrganizationGeneric
+      children:
+        data:
+          - namespace: Organization
+            name: Generic
+            label: All Organizations
+            kind: OrganizationGeneric
+            icon: mdi:domain
+          - namespace: Organization
+            name: Manufacturer
+            label: Manufacturer
+            kind: OrganizationManufacturer
+            icon: mdi:domain
+          - namespace: Organization
+            name: Provider
+            label: Provider
+            kind: OrganizationProvider
+            icon: mdi:domain
+          - namespace: Organization
+            name: Tenant
+            label: Tenant
+            kind: OrganizationTenant
+            icon: mdi:domain
+    # - name: Menu
+    #   namespace: Location
+    #   label: Location & Regions
+    #   icon: mdi:world
+    #   children:
+    #     data:
+    #       - name: LocationMenu
+    #         namespace: Location
+    #         label: Location
+    #         icon: mingcute:location-line
+    #         children:
+    #           data:
+    #             - namespace: Location
+    #               name: Continent
+    #               label: Continent
+    #               kind: LocationContinent
+    #               icon: jam:world
+    #             - namespace: Location
+    #               name: Country
+    #               label: Country
+    #               kind: LocationCountry
+    #               icon: gis:search-country
+    #             - namespace: Location
+    #               name: City
+    #               label: City
+    #               kind: LocationCity
+    #               icon: ri:map-pin-2-line
+    #             - namespace: Location
+    #               name: Site
+    #               label: Site
+    #               kind: LocationSite
+    #               icon: ri:building-line
+    #             - namespace: Location
+    #               name: Rack
+    #               label: Rack
+    #               kind: LocationRack
+    #               icon: clarity:rack-server-solid
+
+    # Extension of Other Menu
+    - name: InterfaceType
+      namespace: Dcim
+      label: Interfaces Types
+      icon: mdi:television-guide
+      kind: DcimInterfaceType
+      parent: [Builtin, Other]
+

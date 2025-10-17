@@ -1,0 +1,36 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: OrganizationTenant
+  data:
+    - name: Acme Corporation
+      internal_id: ACME-001
+      shortname: ACME
+      affiliated: true
+      description: Primary tenant for Acme Corporation production workloads
+    - name: Beta Systems Inc
+      internal_id: BETA-002
+      shortname: BETA
+      affiliated: false
+      description: External customer Beta Systems
+    - name: Gamma Enterprises
+      internal_id: GAMMA-003
+      shortname: GAMMA
+      affiliated: true
+      description: Affiliated company Gamma Enterprises
+    - name: Delta Solutions
+      internal_id: DELTA-004
+      shortname: DELTA
+      affiliated: false
+      description: Customer Delta Solutions development environment
+    - name: Epsilon Technologies
+      internal_id: EPSLN-005
+      shortname: EPSLN
+      affiliated: true
+      description: Subsidiary Epsilon Technologies
+    - name: Zeta Services
+      internal_id: ZETA-006
+      shortname: ZETA
+      affiliated: false
+      description: Partner organization Zeta Services

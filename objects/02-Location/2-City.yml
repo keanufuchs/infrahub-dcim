@@ -1,0 +1,35 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: LocationCity
+  data:
+    # France
+    - name: Paris
+      parent: France
+      locode: PAR
+    - name: Marseille
+      parent: France
+      locode: MRS
+
+    # Germany
+    - name: Berlin
+      parent: Germany
+      locode: BER
+    - name: Frankfurt
+      parent: Germany
+      locode: FRA
+    - name: Hamburg
+      parent: Germany
+      locode: HAM
+    - name: Munich
+      parent: Germany
+      locode: MUC
+
+    # NNetherlands
+    - name: Amsterdam
+      parent: Netherlands
+      locode: AMS
+    - name: The Hague
+      parent: Netherlands
+      locode: HAG

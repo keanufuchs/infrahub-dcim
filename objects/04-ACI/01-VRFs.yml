@@ -1,0 +1,14 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: InfraVRFGlobal
+  data:
+    - name: production
+      description: Production VRF for production workloads
+    - name: development
+      description: Development VRF for dev/test environments
+    - name: management
+      description: Management VRF for infrastructure management
+    - name: dmz
+      description: DMZ VRF for external-facing services

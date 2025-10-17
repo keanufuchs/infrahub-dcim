@@ -1,0 +1,103 @@
+query epg($id: ID!) {
+  AciEndpointGroup(ids: [$id]) {
+    edges {
+      node {
+        id
+        hfid
+        name {
+          value
+        }
+        computed_name {
+          value
+        }
+        vlan_id {
+          value
+        }
+        bridge_domain {
+          node {
+            name {
+              value
+            }
+            computed_name {
+              value
+            }
+          }
+        }
+        vpc_interfaces {
+          edges {
+            node {
+              __typename
+              hfid
+              computed_name {
+                value
+              }
+              vpc_id {
+                value
+              }
+              ... on AciVpcInterfaceSingle {
+                interface {
+                  node {
+                    hfid
+                    name {
+                      value
+                    }
+                    device {
+                      node {
+                        hfid
+                        name {
+                          value
+                        }
+                        platform_version {
+                          node {
+                            platform {
+                              node {
+                                name {
+                                  value
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+              ... on AciVpcInterfacePair {
+                members {
+                  edges {
+                    node {
+                      hfid
+                      name {
+                        value
+                      }
+                      device {
+                        node {
+                          hfid
+                          name {
+                            value
+                          }
+                          platform_version {
+                            node {
+                              platform {
+                                node {
+                                  name {
+                                    value
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

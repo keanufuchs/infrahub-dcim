@@ -1,0 +1,83 @@
+query vpc_interfaces($id: ID!) {
+  AciVpcInterface(ids: [$id]) {
+    edges {
+      node {
+        id
+        hfid
+        __typename
+        vpc_id {
+          value
+        }
+        status {
+          value
+        }
+        computed_name {
+            value
+        }
+        vpc_domain {
+          node {
+            domain_id {
+              value
+            }
+            devices {
+              edges {
+                node {
+                  id
+                  hfid
+                  name {
+                    value
+                  }
+                  interfaces {
+                    edges {
+                      node {
+                        id
+                        hfid
+                        name {
+                          value
+                        }
+                        status {
+                            value
+                        }
+                        ... on InterfacePhysical {
+                          vpc_interface {
+                            node {
+                              hfid
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        ... on AciVpcInterfacePair {
+          members {
+            edges {
+              node {
+                id
+                hfid
+                name {
+                  value
+                }
+              }
+            }
+          }
+        }
+        ... on AciVpcInterfaceSingle {
+          interface {
+            node {
+              id
+              hfid
+              name {
+                value
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

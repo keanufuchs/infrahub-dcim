@@ -1,0 +1,39 @@
+{# EPG Transform Template - Generates ACI EPG configuration #}
+{% if data.AciEndpointGroup.edges and data.AciEndpointGroup.edges is iterable %}
+
+{%- set epg_data = data.AciEndpointGroup.edges[0].node -%}
+{%- set epg_name = epg_data.name.value -%}
+{%- set bridge_domain_name = epg_data.bridge_domain.node.name.value -%}
+{%- set vlan_id = epg_data.vlan_id.value -%}
+
+endpoint_groups:
+  - name: {{ epg_name }}
+    bridge_domain: {{ bridge_domain_name }}
+    physical_domains:
+      - phys
+    static_ports:
+{% for vpc_interface in epg_data.vpc_interfaces.edges %}
+  {%- set vpc_node = vpc_interface.node %}
+  {%- if vpc_node.__typename == "AciVpcInterfacePair" %}
+    {%- set members = vpc_node.members.edges %}
+    {%- if members|length >= 2 %}
+      {%- set device1 = members[0].node.device.node %}
+      {%- set device2 = members[1].node.device.node %}
+      {%- set node1_id = device1.name.value %}
+      {%- set node2_id = device2.name.value %}
+      - channel: {{ vpc_node.computed_name.value }}
+        node_id: {{ node1_id }}
+        node2_id: {{ node2_id }}
+        vlan: {{ vlan_id }}
+    {%- endif %}
+  {%- elif vpc_node.__typename == "AciVpcInterfaceSingle" %}
+    {%- set interface = vpc_node.interface.node %}
+    {%- set device = interface.device.node %}
+    {%- set node_id = device.name.value %}
+      - port: {{ interface.name.value }}
+        node_id: {{ node_id }}
+        vlan: {{ vlan_id }}
+  {%- endif %}
+{%- endfor %}
+
+{% endif %}

@@ -1,0 +1,115 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+generics:
+  - name: Type  # DcimType
+    namespace: Dcim
+    description: Generic type
+    include_in_menu: false
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    display_labels: [name__value]
+    order_by: [name__value]
+    attributes:
+      - name: name
+        kind: Text
+        order_weight: 1000
+        description: Name of the type, used for identification and categorization
+      - name: description
+        kind: Text
+        optional: true
+        order_weight: 1100
+        description: A brief description of the type
+  - name: AirflowChoice  # DcimAirflowChoice
+    namespace: Dcim
+    description: Airflow choice for devices
+    include_in_menu: false
+    attributes:
+      - name: airflow
+        kind: Dropdown
+        label: Airflow Type
+        choices:
+          - name: front_to_rear
+            label: Front to rear (AI, F2R)
+            color: '#E6E6FA'
+          - name: rear_to_front
+            label: Rear to front (AO, R2F)
+            color: '#E6E6FA'
+          - name: left_to_right
+            label: Left to right
+            color: '#E6E6FA'
+          - name: right_to_left
+            label: Right to left
+            color: '#E6E6FA'
+          - name: side_to_rear
+            label: Side to rear
+            color: '#E6E6FA'
+          - name: rear_to_side
+            label: Rear to side
+            color: '#E6E6FA'
+          - name: bottom_to_top
+            label: Bottom to top
+            color: '#E6E6FA'
+          - name: top_to_bottom
+            label: Top to bottom
+            color: '#E6E6FA'
+          - name: passive
+            label: Passive
+            color: '#E6E6FA'
+          - name: mixed
+            label: Mixed
+            color: '#E6E6FA'
+        default_value: front_to_rear
+
+  # - name: InterfaceL3Role  # DropdownInterfaceL3Role
+  #   namespace: Dropdown
+  #   include_in_menu: false
+  #   attributes:
+  #     - name: role
+  #       kind: Dropdown
+  #       label: Interface Type
+  #       choices:
+  #         - name: loopback
+  #           label: Loopback
+  #         - name: management
+  #           label: Management
+  #         - name: peering
+  #           label: Peering
+  #         - name: access
+  #           label: Access
+  #         - name: backbone
+  #           label: Backbone
+  #         - name: inter-chassis-link
+  #           label: Inter-Chassis Link
+  #         - name: tenant
+  #           label: Tenant
+  #         - name: datacenter
+  #           label: Datacenter
+  #         - name: reserved
+  #           label: Reserved
+  #     - name: virtual
+  #       label: Virtual Interface
+  #       kind: Boolean
+  #       description: "Is this a virtual interface?"
+  #       default_value: false
+
+nodes:
+  - name: InterfaceType  # DcimInterfaceType
+    namespace: Dcim
+    description: Network Interface Type
+    label: Interface Type
+    include_in_menu: false
+    inherit_from: [DcimType]
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    display_labels: [description__value]
+    order_by: [name__value]
+    relationships:
+      - name: interfaces
+        peer: InterfacePhysical
+        kind: Generic
+        cardinality: many
+        optional: true
+

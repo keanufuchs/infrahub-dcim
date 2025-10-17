@@ -1,0 +1,32 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: OrganizationManufacturer
+  data:
+    - name: Arista
+    - name: Cisco
+    - name: Dell
+    - name: Juniper
+    - name: HPE
+    - name: Nokia
+    - name: Opengear
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: OrganizationProvider
+  data:
+    - name: Amazon
+    - name: Arelion
+    - name: Colt
+    - name: DE-CIX
+    - name: Digital Realty
+    - name: Equinix
+    - name: Google
+    - name: Hopus
+    - name: IBM
+    - name: Lumen
+    - name: Microsoft
+    - name: NTT
+    - name: Telehouse

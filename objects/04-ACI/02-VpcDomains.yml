@@ -1,0 +1,12 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: AciVpcDomain
+  data:
+    - name: vpc-domain-100
+      domain_id: 100
+    - name: vpc-domain-200
+      domain_id: 200
+    - name: vpc-domain-300
+      domain_id: 300

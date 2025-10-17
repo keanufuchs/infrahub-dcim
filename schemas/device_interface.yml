@@ -1,0 +1,241 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+generics:
+  # - name: Endpoint  # DcimEndpoint
+  #   namespace: Dcim
+  #   description: Generic Endpoint to receive a connector.
+  #   include_in_menu: false
+  #   relationships:
+  #     - name: connector
+  #       peer: DcimConnector
+  #       optional: true
+  #       cardinality: one
+  #       order_weight: 1500
+  #       kind: Attribute
+  # - name: Connector  # DcimConnector
+  #   namespace: Dcim
+  #   description: Generic Connector to link two endpoints together.
+  #   include_in_menu: false
+  #   relationships:
+  #     - name: connected_endpoints
+  #       peer: DcimEndpoint
+  #       optional: true
+  #       cardinality: many
+  #       order_weight: 1500
+  #       kind: Generic
+
+    # Interfaces
+  - name: Interface  # DcimInterface
+    namespace: Dcim
+    description: Generic Network Interface
+    label: Interface
+    include_in_menu: false
+    display_labels: [computed_name__value]
+    order_by: [device__name__value, name__value]
+    uniqueness_constraints:
+      - [device, name__value]
+      - [computed_name__value]
+    human_friendly_id: [device__name__value, name__value]
+    attributes:
+      - name: computed_name
+        label: Computed Name
+        kind: Text
+        read_only: true
+        optional: false
+        computed_attribute:
+          kind: Jinja2
+          jinja2_template: '{{ name__value }}.{{ device__name__value }}'
+        order_weight: 1400
+      - name: name
+        kind: Text
+        description: Name of the interface
+        order_weight: 1000
+      - name: description
+        kind: Text
+        optional: true
+        description: A brief description of the interface
+        order_weight: 1100
+      - name: mtu
+        label: MTU
+        kind: Number
+        order_weight: 1300
+        optional: true
+      - name: status
+        kind: Dropdown
+        description: The status of the interface
+        choices:
+          - name: provisioning
+            label: Provisioning
+            description: Interface is being provisioned.
+            color: '#A9DFBF'  # light pastel green
+          - name: free
+            label: Free
+            description: Interface is unused.
+            color: '#CDEACC'  # slightly darker pastel green
+          - name: active
+            label: Active
+            description: Interface is active and operational.
+            color: '#A9CCE3'  # pastel blue
+          - name: maintenance
+            label: Maintenance
+            description: Interface is under maintenance.
+            color: '#FFF2CC'  # pastel yellow
+          - name: disabled
+            label: Disabled
+            description: Interface has been disabled.
+            color: '#D3D3D3'  # light grey
+          - name: deleted
+            label: Deleted
+            description: Interface has been deleted.
+            color: '#FAD7A0'  # pastel orange
+          - name: outage
+            label: Outage
+            description: Interface is currently experiencing an outage.
+            color: '#F4CCCC'  # pastel red
+        default_value: active
+        order_weight: 1200
+      - name: role
+        kind: Dropdown
+        optional: true
+        description: The role of the interface in the network
+        choices:
+          - name: lag
+            label: Lag
+            description: Interface LAG.
+            color: '#A9DFBF'  # light pastel green
+          - name: core
+            label: Core Interface
+            description: Central part of the network.
+            color: '#A9CCE3'  # pastel blue
+          - name: cust
+            label: Customer Interface
+            description: Interface dedicated to customer connections.
+            color: '#D2B4DE'  # pastel purple
+          - name: access
+            label: Access Interfaces
+            description: Interface connecting endpoint devices.
+            color: '#B4E0DC'  # pastel teal
+          - name: management
+            label: Management Interface
+            description: Interface dedicated to device management.
+            color: '#E3DAC9'  # pastel cream
+          - name: peering
+            label: Peering Interface
+            description: Interface dedicated to peering with other networks.
+            color: '#C4B7E6'  # pastel purple
+          - name: upstream
+            label: Upstream Interface
+            description: Interface dedicated to upstream traffic between networks.
+            color: '#B2D4E6'  # pastel sky blue
+        order_weight: 1250
+    relationships:
+      - name: device
+        peer: DcimGenericDevice
+        identifier: device__interface
+        optional: false
+        cardinality: one
+        kind: Parent
+        order_weight: 1050
+      - name: tags
+        peer: BuiltinTag
+        optional: true
+        cardinality: many
+        kind: Attribute
+        identifier: builtintag__corenode
+        order_weight: 3000
+  - name: Layer2  # InterfaceLayer2
+    namespace: Interface
+    include_in_menu: false
+    description: Layer 2 specific attributes for network interfaces
+    label: Layer 2 Interface
+    attributes:
+      - name: l2_mode
+        label: Layer2 Mode
+        kind: Dropdown
+        optional: true
+        choices:
+          - name: access
+            label: Access
+            description: Access mode
+          - name: trunk
+            label: Trunk
+            description: Trunk mode
+          - name: trunk_all
+            label: Trunk (All)
+            description: Trunk all mode
+        description: Layer 2 mode of the interface
+        order_weight: 1500
+  - name: Layer3  # InterfaceLayer3
+    namespace: Interface
+    include_in_menu: false
+    description: Layer 3 specific attributes for network interfaces
+    label: Layer 3 Interface
+    attributes:
+      - name: mac_address
+        label: Mac Address
+        kind: Text
+        optional: true
+        order_weight: 1550
+    relationships:
+      - name: ip_addresses
+        label: IP Addresses
+        peer: IpamIPAddress
+        cardinality: many
+        kind: Attribute
+        optional: true
+        description: List of IP addresses associated with the interface
+        order_weight: 1150
+  - name: HasSubInterface  # InterfaceHasSubInterface
+    namespace: Interface
+    description: A generic interface that can have sub-interfaces
+    include_in_menu: false
+    relationships:
+      - name: sub_interfaces
+        label: Sub-interface(s)
+        peer: InterfaceVirtual
+        identifier: sub__interface
+        optional: true
+        cardinality: many
+        kind: Attribute
+        direction: outbound
+        description: Sub-interfaces of this interface
+        order_weight: 1750
+nodes:
+  - name: Physical  # InterfacePhysical
+    namespace: Interface
+    label: Physical Interface
+    description: Physical network port on a device
+    inherit_from:
+      - DcimInterface
+      - InterfaceLayer2
+      - InterfaceLayer3
+      # - DcimEndpoint
+      - InterfaceHasSubInterface
+    include_in_menu: false
+    relationships:
+      - name: interface_type
+        peer: DcimInterfaceType
+        optional: true
+        cardinality: one
+        kind: Attribute
+        order_weight: 1650
+        description: Type of the interface, e.g. Ethernet, Fiber, etc.
+  - name: Virtual  # InterfaceVirtual
+    namespace: Interface
+    label: Virtual Interface
+    description: Virtual interface like VLAN or Loopback
+    inherit_from:
+      - DcimInterface
+      - InterfaceLayer2
+      - InterfaceLayer3
+      - InterfaceHasSubInterface  # Depending if you want your virtual interfaces to have sub interface
+    include_in_menu: false
+    relationships:
+      - name: parent_interface
+        peer: InterfaceHasSubInterface
+        cardinality: one
+        kind: Attribute
+        identifier: sub__interface
+        direction: inbound
+        description: Parent interface to which this sub-interface belongs

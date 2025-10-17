@@ -1,0 +1,67 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: AciVpcInterfacePair
+  data:
+    # VPC Pairs for production
+    - vpc_id: "101"
+      status: active
+      vpc_domain: vpc-domain-100
+      epg: epg-web-frontend
+    - vpc_id: "102"
+      status: active
+      vpc_domain: vpc-domain-100
+      epg: epg-web-backend
+    - vpc_id: "201"
+      status: active
+      vpc_domain: vpc-domain-200
+      epg: epg-app-service
+    - vpc_id: "202"
+      status: active
+      vpc_domain: vpc-domain-200
+      epg: epg-app-workers
+    - vpc_id: "301"
+      status: active
+      vpc_domain: vpc-domain-300
+      epg: epg-db-primary
+    - vpc_id: "302"
+      status: planned
+      vpc_domain: vpc-domain-300
+      epg: epg-db-replica
+
+    # VPC Pairs for DMZ
+    - vpc_id: "801"
+      status: active
+      vpc_domain: vpc-domain-100
+      epg: epg-dmz-loadbalancer
+    - vpc_id: "802"
+      status: active
+      vpc_domain: vpc-domain-100
+      epg: epg-dmz-proxy
+
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: AciVpcInterfaceSingle
+  data:
+    # Single interfaces for development
+    - vpc_id: "1101"
+      status: active
+      vpc_domain: vpc-domain-100
+      epg: epg-dev-web
+    - vpc_id: "1201"
+      status: active
+      vpc_domain: vpc-domain-200
+      epg: epg-dev-app
+
+    # Single interfaces for management
+    - vpc_id: "901"
+      status: active
+      vpc_domain: vpc-domain-100
+      epg: epg-mgmt-monitoring
+    - vpc_id: "902"
+      status: planned
+      vpc_domain: vpc-domain-100
+      epg: epg-mgmt-automation

@@ -1,0 +1,223 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+generics:
+- name: VpcInterface # AciVpcInterface
+  namespace: Aci
+  description: "VPC Interface connected to physical interfaces"
+  label: "VPC Interface"
+  include_in_menu: false
+  human_friendly_id:
+    - vpc_domain__name__value
+    - vpc_id__value
+  uniqueness_constraints:
+    - [vpc_domain, vpc_id__value]
+  display_labels:
+    - computed_name__value
+  attributes:
+    - name: vpc_id
+      label: VPC Id
+      kind: Text
+      # Regex ?
+      optional: false
+    - name: computed_name
+      label: Full Name
+      kind: Text
+      computed_attribute:
+        jinja2_template: 'vpc_{{ vpc_domain__name__value }}_{{ vpc_id__value }}'
+        kind: Jinja2
+      read_only: true
+      optional: false
+    - name: status
+      label: Status
+      kind: Dropdown
+      choices:
+        - name: planned
+        - name: active
+        - name: decommissioned
+      optional: false
+      default_value: planned
+  relationships:
+    - name: vpc_domain
+      label: VPC Domain
+      peer: AciVpcDomain
+      kind: Parent
+      cardinality: one
+      optional: false
+    - name: epg
+      label: "Endpoint Group"
+      peer: AciEndpointGroup
+      kind: Attribute
+      cardinality: one
+      optional: false
+
+nodes:
+# TODO - Add Fabric nodes
+# TODO - For a fabric add design / topologies ?
+
+
+- name: VpcDomain # AciVpcDomain
+  namespace: Aci
+  description: "Represents a VPC domain for ACI fabric"
+  label: "VPC Domain"
+  include_in_menu: false
+  human_friendly_id:
+    - name__value
+  uniqueness_constraints:
+    - [name__value]
+  display_labels:
+    - name__value
+  attributes:
+    # TODO : Could be computed from devices list (python)
+    - name: name
+      label: Name
+      kind: Text
+      optional: false
+      unique: true
+    - name: domain_id
+      label: Domain Id
+      kind: Number
+      optional: false
+  relationships:
+    - name: vpc_interfaces
+      label: VPC Interfaces
+      peer: AciVpcInterface
+      kind: Component
+      cardinality: many
+      optional: true
+    - name: devices
+      cardinality: many
+      peer: DcimDevice
+      kind: Attribute
+      optional: true
+
+- name: VpcInterfacePair # AciVpcInterfacePair
+  namespace: Aci
+  description: "VPC Interface connected to physical interfaces"
+  label: "VPC Pair Interface"
+  include_in_menu: false
+  inherit_from:
+    - AciVpcInterface
+  relationships:
+    - name: members
+      label: Members
+      peer: InterfacePhysical
+      identifier: interface__vpcinterface
+      kind: Attribute
+      optional: true
+      cardinality: many
+
+- name: VpcInterfaceSingle # AciVpcInterfaceSingle
+  namespace: Aci
+  description: "VPC Interface connected to physical interfaces"
+  label: "VPC Single Interface"
+  include_in_menu: false
+  inherit_from:
+    - AciVpcInterface
+  relationships:
+    - name: interface
+      peer: InterfacePhysical
+      identifier: interface__vpcinterface
+      kind: Attribute
+      optional: true
+      cardinality: one
+
+- name: BridgeDomain  # AciBridgeDomain
+  namespace: Aci
+  description: "ACI Bridge Domain"
+  label: "Bridge Domain"
+  human_friendly_id: [vrf__name__value, name__value]
+  uniqueness_constraints:
+    - [vrf, name__value]
+    - [computed_name__value]
+  display_labels: [computed_name__value]
+  inherit_from:
+    - BuiltinIPNamespace
+  include_in_menu: false
+  attributes:
+    - name: name
+      kind: Text
+      unique: true
+    - name: description
+      kind: Text
+      optional: true
+    - name: computed_name
+      kind: Text
+      label: Full Name
+      computed_attribute:
+        jinja2_template: '{{ vrf__name__value }} {{ name__value }}'
+        kind: Jinja2
+      read_only: true
+      optional: false
+  relationships:
+    - name: epg
+      label: "Endpoint Group"
+      peer: AciEndpointGroup
+      kind: Attribute
+      cardinality: one
+      optional: true
+    - name: vrf
+      label: "VRF"
+      peer: InfraVRFGlobal
+      kind: Parent
+      cardinality: one
+      optional: false
+
+- name: EndpointGroup # AciEndpointGroup
+  namespace: Aci
+  description: "ACI Endpoint Group"
+  label: "EPG"
+  include_in_menu: false
+  human_friendly_id: [bridge_domain__computed_name__value, name__value]
+  uniqueness_constraints:
+    - [bridge_domain, name__value]
+  display_labels: [computed_name__value]
+  inherit_from:
+    - CoreArtifactTarget
+  attributes:
+    - name: name
+      kind: Text
+      unique: true
+    - name: description
+      kind: Text
+      optional: true
+    - name: computed_name
+      kind: Text
+      label: Full Name
+      computed_attribute:
+        jinja2_template: '{{ bridge_domain__computed_name__value }} {{ name__value }}'
+        kind: Jinja2
+      read_only: true
+      optional: false
+    - name: vlan_id
+      kind: Number
+  relationships:
+    - name: bridge_domain
+      label: "Bridge Domain"
+      peer: AciBridgeDomain
+      kind: Parent
+      cardinality: one
+      optional: false
+    - name: vpc_interfaces
+      label: "VPC Interfaces"
+      peer: AciVpcInterface
+      kind: Attribute
+      cardinality: many
+      optional: true
+    # TODO - Add relationship to Application Profile
+
+# TODO - Add Application Profile
+# TODO - ESG (group of EPGs)
+# TODO - Contract
+
+extensions:
+  nodes:
+    - kind: InterfacePhysical
+      relationships:
+        - name: vpc_interface
+          label: "VPC Interface"
+          identifier: interface__vpcinterface
+          peer: AciVpcInterface
+          kind: Attribute
+          cardinality: one
+          optional: true

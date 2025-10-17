@@ -1,0 +1,61 @@
+# ---
+# apiVersion: infrahub.app/v1
+# kind: Object
+# spec:
+#   kind: AciEndpointGroup
+#   data:
+#     # Production EPGs
+#     - name: epg-web-frontend
+#       description: Web frontend servers
+#       vlan_id: 100
+#       bridge_domain: bd-web
+#     - name: epg-web-backend
+#       description: Web backend API servers
+#       vlan_id: 101
+#       bridge_domain: bd-web
+#     - name: epg-app-service
+#       description: Application service layer
+#       vlan_id: 200
+#       bridge_domain: bd-app
+#     - name: epg-app-workers
+#       description: Application background workers
+#       vlan_id: 201
+#       bridge_domain: bd-app
+#     - name: epg-db-primary
+#       description: Primary database servers
+#       vlan_id: 300
+#       bridge_domain: bd-db
+#     - name: epg-db-replica
+#       description: Database replica servers
+#       vlan_id: 301
+#       bridge_domain: bd-db
+
+#     # Development EPGs
+#     - name: epg-dev-web
+#       description: Development web servers
+#       vlan_id: 1100
+#       bridge_domain: bd-dev-web
+#     - name: epg-dev-app
+#       description: Development application servers
+#       vlan_id: 1200
+#       bridge_domain: bd-dev-app
+
+#     # Management EPGs
+#     - name: epg-mgmt-monitoring
+#       description: Monitoring and observability
+#       vlan_id: 900
+#       bridge_domain: bd-mgmt
+#     - name: epg-mgmt-automation
+#       description: Automation and orchestration
+#       vlan_id: 901
+#       bridge_domain: bd-mgmt
+
+#     # DMZ EPGs
+#     - name: epg-dmz-loadbalancer
+#       description: External load balancers
+#       vlan_id: 800
+#       bridge_domain: bd-dmz-external
+#     - name: epg-dmz-proxy
+#       description: Reverse proxy servers
+#       vlan_id: 801
+#       bridge_domain: bd-dmz-external

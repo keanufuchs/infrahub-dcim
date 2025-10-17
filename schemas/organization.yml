@@ -1,0 +1,115 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+generics:
+  - name: Generic  # OrganizationGeneric
+    namespace: Organization
+    label: Organization
+    description: An organization represent a legal entity, a company.
+    icon: mdi:domain
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    order_by: [name__value]
+    display_labels: [name__value]
+    include_in_menu: false
+    attributes:
+      - name: name
+        kind: Text
+        description: The full name of the organization
+        order_weight: 1000
+      - name: description
+        kind: Text
+        optional: true
+        order_weight: 1200
+    relationships:
+      - name: tags
+        peer: BuiltinTag
+        optional: true
+        cardinality: many
+        kind: Attribute
+        identifier: builtintag__corenode
+        order_weight: 3000
+  # - name: HasASN  # OrganizationHasASN
+  #   namespace: Organization
+  #   description: Relationship to link an organization to an ASN
+  #   include_in_menu: false
+  #   relationships:
+  #     - name: asns
+  #       label: Autonomous System
+  #       cardinality: many
+  #       optional: true
+  #       peer: RoutingAutonomousSystemGeneric
+  #       order_weight: 2000
+  #       identifier: organiztation__asns
+
+nodes:
+  - name: Manufacturer  # OrganizationManufacturer
+    namespace: Organization
+    description: Device Manufacturer
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    order_by: [name__value]
+    display_labels: [name__value]
+    icon: mdi:domain
+    inherit_from: [OrganizationGeneric]
+    generate_profile: false
+    include_in_menu: false
+    relationships:
+      - name: platform
+        peer: DcimPlatform
+        cardinality: many
+        optional: true
+        kind: Generic
+      - name: device_type
+        peer: DcimDeviceType
+        cardinality: many
+        optional: true
+        kind: Generic
+  - name: Provider  # OrganizationProvider
+    namespace: Organization
+    description: Location, IX, Transit, Transport, Cloud, CDN, etc.
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    order_by: [name__value]
+    generate_profile: false
+    display_labels: [name__value]
+    icon: mdi:domain
+    inherit_from:
+      - OrganizationGeneric
+      # - OrganizationHasASN
+    include_in_menu: false
+  - name: Tenant  # OrganizationTenant
+    namespace: Organization
+    description: Customer
+    generate_profile: false
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    order_by: [name__value]
+    display_labels: [name__value]
+    icon: mdi:domain
+    include_in_menu: false
+    inherit_from:
+      - OrganizationGeneric
+      # - OrganizationHasASN
+    attributes:
+      - name: name
+        kind: Text
+        order_weight: 1000
+      - name: internal_id
+        kind: Text
+        optional: false
+        description: Internal ID of the tenant, used for billing and accounting purposes
+        order_weight: 2000
+      - name: shortname
+        kind: Text
+        description: A shortname/abbreviation of the organization
+        optional: true
+        order_weight: 1100
+      - name: affiliated
+        kind: Boolean
+        optional: true
+        order_weight: 1300

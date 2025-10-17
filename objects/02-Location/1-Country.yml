@@ -1,0 +1,15 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: LocationCountry
+  data:
+    - name: France
+      parent: Europe
+      locode: FR
+    - name: Netherlands
+      parent: Europe
+      locode: NL
+    - name: Germany
+      parent: Europe
+      locode: DE

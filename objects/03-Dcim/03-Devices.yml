@@ -1,0 +1,43 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: DcimDevice
+  data:
+    # Germany - BER01
+    - name: ge.ber01.sp1
+      role: sp
+      site: DE-BER01
+      # status: active
+      serial: BER01SP1SN123456
+      platform_version: ["Cisco NX-OS", "10.5(3)I7(1)"]
+      object_template: "cisco-nexus-93180yc-ex"
+      rack: ["DE-BER01", "001"]
+      position: 20
+    - name: ge.ber01.sp2
+      role: sp
+      site: DE-BER01
+      # status: active
+      serial: BER01SP2SN123456
+      platform_version: ["Cisco NX-OS", "10.5(3)I7(1)"]
+      object_template: "cisco-nexus-93180yc-ex"
+      rack: ["DE-BER01", "001"]
+      position: 22
+    - name: ge.ber01.lf1
+      role: lf
+      site: DE-BER01
+      # status: active
+      serial: BER01LF1SN123456
+      platform_version: ["Cisco NX-OS", "10.5(3)I7(1)"]
+      object_template: "cisco-nexus-93180yc-ex"
+      rack: ["DE-BER01", "001"]
+      position: 20
+    - name: ge.ber01.lf2
+      role: lf
+      site: DE-BER01
+      # status: active
+      serial: BER01LF2SN123456
+      platform_version: ["Cisco NX-OS", "10.5(3)I7(1)"]
+      object_template: "cisco-nexus-93180yc-ex"
+      rack: ["DE-BER01", "001"]
+      position: 22

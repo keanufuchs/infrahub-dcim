@@ -1,0 +1,27 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: AciBridgeDomain
+  data:
+    - name: production bd-web
+      description: Bridge domain for web tier
+      vrf: production
+    - name: bd-app
+      description: Bridge domain for application tier
+      vrf: production
+    - name: bd-db
+      description: Bridge domain for database tier
+      vrf: production
+    - name: bd-dev-web
+      description: Bridge domain for dev web tier
+      vrf: development
+    - name: bd-dev-app
+      description: Bridge domain for dev app tier
+      vrf: development
+    - name: bd-mgmt
+      description: Bridge domain for management
+      vrf: management
+    - name: bd-dmz-external
+      description: Bridge domain for DMZ external services
+      vrf: dmz

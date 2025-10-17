@@ -1,0 +1,356 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+generics:
+  - name: GenericDevice  # DcimGenericDevice
+    namespace: Dcim
+    description: Generic Device object.
+    label: Device
+    icon: mdi:server
+    include_in_menu: false
+    uniqueness_constraints:
+      - [name__value]
+    human_friendly_id: [name__value]
+    order_by: [name__value]
+    display_labels: [name__value]
+    attributes:
+      - name: name
+        kind: Text
+        order_weight: 1000
+      - name: description
+        kind: Text
+        optional: true
+        order_weight: 1100
+    relationships:
+      - name: interfaces
+        peer: DcimInterface
+        optional: true
+        cardinality: many
+        identifier: device__interface
+        description: Network interfaces associated with the device.
+        kind: Component
+      - name: primary_address
+        peer: IpamIPAddress
+        label: Primary IP Address
+        optional: true
+        cardinality: one
+        kind: Attribute
+        order_weight: 1700
+      - name: platform_version
+        peer: DcimPlatformVersion
+        optional: true
+        cardinality: one
+        kind: Attribute
+        order_weight: 1250
+      - name: tags
+        peer: BuiltinTag
+        optional: true
+        cardinality: many
+        kind: Attribute
+        identifier: builtintag__corenode
+        order_weight: 3000
+  - name: PhysicalDevice  # DcimPhysicalDevice
+    namespace: Dcim
+    description: Generic holding attributes and relationships relevant for physical
+      device.
+    include_in_menu: false
+    attributes:
+      - name: serial
+        kind: Text
+        optional: true
+        description: Serial number of the device, used for tracking and warranty purposes.
+        order_weight: 1500
+      - name: position
+        label: Position (U)
+        description: Lowest unit of rack space occupied by the device.
+        kind: Number
+        optional: true
+        order_weight: 1500
+      - name: rack_face
+        label: Rack Face
+        description: On which face of the rack the device is mounted.
+        kind: Dropdown
+        optional: false
+        default_value: front
+        order_weight: 1515
+        choices:
+          - name: front
+            label: Front
+            description: Device mounted on the front face of the rack.
+          - name: rear
+            label: Rear
+            description: Device mounted on the rear face of the rack.
+    relationships:
+      - name: device_type
+        peer: DcimDeviceType
+        optional: true
+        cardinality: one
+        kind: Attribute
+        order_weight: 1100
+      - name: site
+        label: Site
+        peer: LocationSite
+        optional: false
+        cardinality: one
+        kind: Attribute
+        order_weight: 1250
+        identifier: site__devices
+      - name: rack
+        peer: LocationRack
+        optional: true
+        cardinality: one
+        kind: Attribute
+        order_weight: 1450
+        identifier: rack__devices
+        # TODO: I would like to confirm the Rack are part of the same Site.
+        # common_parent: parent
+nodes:
+  # --------------------  Device (Types, Platforms, Device, Interfaces )  --------------------
+  - name: DeviceType  # DcimDeviceType
+    namespace: Dcim
+    description: A model of device
+    label: Device Type
+    icon: mdi:poll
+    include_in_menu: false
+    human_friendly_id: [name__value]
+    display_labels: [name__value]
+    order_by: [manufacturer__name__value, name__value]
+    uniqueness_constraints:
+      - [manufacturer, name__value]
+      - [name__value]
+    inherit_from:
+      - DcimType
+      - DcimAirflowChoice
+    attributes:
+      - name: part_number
+        label: Part Number
+        optional: true
+        kind: Text
+        order_weight: 1200
+      - name: height
+        label: Height (U)
+        optional: false
+        default_value: 1
+        parameters:
+          min_value: 1
+          max_value: 48
+        kind: Number
+        order_weight: 1400
+      - name: full_depth
+        label: Full Depth
+        default_value: true
+        kind: Boolean
+        order_weight: 1500
+      - name: weight
+        label: Weight (kg)
+        optional: true
+        kind: Number
+        parameters:
+          min_value: 1
+        order_weight: 1600
+    relationships:
+      - name: manufacturer
+        peer: OrganizationManufacturer
+        cardinality: one
+        kind: Parent
+        order_weight: 1250
+        optional: false
+      - name: devices
+        peer: DcimPhysicalDevice
+        kind: Generic
+        cardinality: many
+        optional: true
+      - name: tags
+        peer: BuiltinTag
+        optional: true
+        cardinality: many
+        kind: Attribute
+        identifier: builtintag__corenode
+        order_weight: 3000
+  - name: Platform  # DcimPlatform
+    namespace: Dcim
+    description: A Platform represent the type of software running on a device.
+    label: Platform
+    icon: mdi:application-cog-outline
+    include_in_menu: false
+    human_friendly_id: [manufacturer__name__value, name__value]
+    display_labels: [computed_name__value]
+    order_by: [manufacturer__name__value, name__value]
+    uniqueness_constraints:
+      - [manufacturer, name__value]
+      - [computed_name__value]
+    attributes:
+      - name: name
+        kind: Text
+        order_weight: 1000
+      - name: computed_name
+        kind: Text
+        label: Full Name
+        computed_attribute:
+          jinja2_template: '{{ manufacturer__name__value }} {{ name__value }}'
+          kind: Jinja2
+        read_only: true
+        optional: false
+        order_weight: 1200
+      - name: description
+        kind: Text
+        optional: true
+        order_weight: 1100
+      - name: nornir_platform
+        kind: Text
+        optional: true
+        order_weight: 1500
+      - name: napalm_driver
+        kind: Text
+        optional: true
+        order_weight: 1600
+      - name: netmiko_device_type
+        kind: Text
+        optional: true
+        order_weight: 1700
+      - name: ansible_network_os
+        kind: Text
+        optional: true
+        order_weight: 1800
+      - name: containerlab_os
+        kind: Text
+        optional: true
+        order_weight: 1900
+    relationships:
+      - name: manufacturer
+        peer: OrganizationManufacturer
+        cardinality: one
+        kind: Parent
+        order_weight: 1300
+        optional: false
+      - name: versions
+        peer: DcimPlatformVersion
+        optional: true
+        cardinality: many
+        kind: Component
+  - name: PlatformVersion  # DcimPlatformVersion
+    namespace: Dcim
+    description: A version of a platform.
+    label: Platform Version
+    icon: mdi:application-cog-outline
+    include_in_menu: false
+    display_labels: [computed_name__value]
+    uniqueness_constraints:
+      - [platform, name__value]
+    human_friendly_id: [platform__computed_name__value, name__value]
+    attributes:
+      - name: name
+        kind: Text
+        order_weight: 1000
+      - name: computed_name
+        kind: Text
+        computed_attribute:
+          jinja2_template: '{{ platform__computed_name__value }} - {{ name__value }}'
+          kind: Jinja2
+        read_only: true
+      - name: release_date
+        kind: DateTime
+        optional: true
+        order_weight: 2000
+      - name: end_of_support_date
+        kind: DateTime
+        optional: true
+        order_weight: 2100
+    relationships:
+      - name: platform
+        peer: DcimPlatform
+        kind: Parent
+        cardinality: one
+        optional: false
+        order_weight: 1100
+      - name: devices
+        peer: DcimGenericDevice
+        optional: true
+        cardinality: many
+        kind: Generic
+  - name: Device  # DcimDevice
+    label: Network Device
+    description: A configurable network device for managing and directing data traffic,
+      including routers, switches...
+    icon: clarity:network-switch-solid
+    include_in_menu: false
+    namespace: Dcim
+    generate_template: true
+    inherit_from:
+      - CoreArtifactTarget
+      - DcimGenericDevice
+      - DcimPhysicalDevice
+    attributes:
+      # Overriding NodeHasProtocols computed_name
+      - name: computed_name
+        kind: Text
+        computed_attribute:
+          jinja2_template: '{{ name__value }}'
+          kind: Jinja2
+        read_only: true
+      - name: role
+        kind: Dropdown
+        optional: true
+        order_weight: 1400
+        choices:
+          - name: cr
+            label: Core Router
+            color: '#ff6b6b'
+          - name: er
+            label: Edge Router
+            color: '#f7b733'
+          - name: sp
+            label: Spine Router
+            color: '#4ecdc4'
+          - name: lf
+            label: Leaf Switch
+            color: '#1a535c'
+      - name: status
+        kind: Dropdown
+        optional: false
+        choices:
+          - name: planned
+            label: Planned
+            description: Planned but not yet ordered
+            color: '#ffff7f'
+          - name: ordered
+            label: Ordered
+            description: Ordered but not yet delivered
+            color: '#ffff7f'
+          - name: provisioning
+            label: Provisioning
+            description: Delivered but not yet operational
+            color: '#ffff7f'
+          - name: active
+            label: Active
+            description: Fully operational and currently in service
+            color: '#A9CCE3'
+          - name: pre-maintenance
+            label: Pre-Maintenance
+            description: Preparation stage before performing maintenance tasks.
+            color: '#f4a261'
+          - name: maintenance
+            label: Maintenance
+            description: Undergoing routine maintenance or repairs
+            color: '#ffd27f'
+          - name: post-maintenance
+            label: Post-Maintenance
+            description: Final checks and verifications after maintenance tasks.
+            color: '#f0e5de'
+          - name: degraded
+            label: Degraded
+            description: Operational but not fully functional
+            color: '#FAD7A0'
+          - name: drained
+            label: Drained
+            description: Temporarily taken out of service
+            color: '#FFF2CC'
+          - name: planned-decommission
+            label: Planned Decommission
+            description: Planned to be taken out of service
+            color: '#d4a5a5'
+          - name: decommissioned
+            label: Decommissioned
+            description: Permanently taken out of service
+            color: '#D3D3D3'
+        default_value: planned

@@ -1,0 +1,126 @@
+---
+apiVersion: infrahub.app/v1
+kind: Object
+spec:
+  kind: LocationSite
+  data:
+    - name: FR-PAR01
+      parent: [FR, PAR]
+      locode: FR-PAR01
+      facility_id: PAR01:01:9FC123
+      common_name: Telehouse PAR1
+      internal_id: 2002
+      owner: Telehouse
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: PAR01:01:9FC123:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: FR-PAR01
+    - name: FR-PAR02
+      parent: [FR, PAR]
+      locode: FR-PAR02
+      facility_id: PAR02:01:9FC124
+      internal_id: 2003
+      owner: Equinix
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: PAR02:01:9FC124:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: FR-PAR02
+        - kind: LocationRack
+          data:
+            name: '002'
+            facility_id: PAR02:01:9FC124:0002
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: FR-PAR02
+    - name: FR-MRS01
+      parent: [FR, MRS]
+      locode: FR-MRS01
+      internal_id: 2004
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: MRS01:01:7XZ301:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: FR-MRS01
+    - name: DE-BER01
+      parent: [DE, BER]
+      locode: DE-BER01
+      facility_id: BER01:01:6DC001
+      internal_id: 2005
+      owner: Digital Realty
+      common_name: ITX-BER1
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: BER01:01:6DC001:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: DE-BER01
+        - kind: LocationRack
+          data:
+            name: '002'
+            facility_id: BER01:01:6DC001:0002
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: DE-BER01
+    - name: DE-BER02
+      parent: [DE, BER]
+      locode: DE-BER02
+      internal_id: 2006
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: BER02:01:6DC002:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: DE-BER02
+    - name: NL-AMS01
+      parent: [NL, AMS]
+      locode: NL-AMS01
+      internal_id: 2007
+      facility_id: AMS01:01:5GH100
+      owner: Digital Realty
+      tags: [mpls]
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: AMS01:01:5GH100:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: NL-AMS01
+    - name: NL-AMS02
+      parent: [NL, AMS]
+      locode: NL-AMS02
+      internal_id: 2008
+      facility_id: AMS02:01:5GH101
+      owner: Equinix
+      tags: [storage]
+      children:
+        - kind: LocationRack
+          data:
+            name: '001'
+            facility_id: AMS02:01:5GH101:0001
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: NL-AMS02
+        - kind: LocationRack
+          data:
+            name: '002'
+            facility_id: AMS02:01:5GH101:0002
+            height: 45
+            rack_type: 4-post-cabinet
+            parent: NL-AMS02
+            tags: [storage]

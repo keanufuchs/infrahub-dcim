@@ -1,0 +1,281 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+generics:
+  - name: Generic  # LocationGeneric
+    namespace: Location
+    description: Generic hierarchical location
+    label: Location
+    hierarchical: true
+    include_in_menu: false
+    icon: mingcute:location-line
+    attributes:
+      - name: name
+        kind: Text
+        order_weight: 1000
+      - name: description
+        kind: Text
+        optional: true
+        order_weight: 1100
+    relationships:
+      - name: tags
+        peer: BuiltinTag
+        optional: true
+        cardinality: many
+        kind: Attribute
+        identifier: builtintag__corenode
+        order_weight: 3000
+nodes:
+  # --------------------  Location (Continent, Country, Site, Rack)  --------------------
+  - name: Continent  # LocationContinent
+    namespace: Location
+    description: A continent on planet earth.
+    include_in_menu: false
+    generate_profile: false
+    icon: jam:world
+    inherit_from: [LocationGeneric]
+    human_friendly_id: [name__value]
+    uniqueness_constraints:
+      - [name__value]
+    display_labels: [name__value]
+    order_by: [name__value]
+    children: LocationCountry
+    parent: ''
+  - name: Country  # LocationCountry
+    namespace: Location
+    include_in_menu: false
+    description: A country within a continent.
+    icon: gis:search-country
+    generate_profile: false
+    inherit_from: [LocationGeneric]
+    display_labels: [name__value]
+    order_by: [name__value]
+    uniqueness_constraints:
+      - [name__value]
+      - [locode__value]
+    human_friendly_id: [name__value]
+    parent: LocationContinent
+    children: LocationCity
+    attributes:
+      - name: locode
+        kind: Text
+        optional: false
+        parameters:
+          min_length: 2
+          max_length: 2
+          regex: ^[A-Z]{2}$
+        description: ISO 3166-1 alpha-2 country code
+        order_weight: 1050
+  - name: City  # LocationCity
+    namespace: Location
+    inherit_from: [LocationGeneric]
+    parent: LocationCountry
+    children: LocationSite
+    include_in_menu: false
+    generate_profile: false
+    order_by: [state_province__value, name__value]
+    display_labels: [computed_name__value]
+    uniqueness_constraints:
+      - [parent, locode__value]
+      - [full_locode__value]
+    human_friendly_id: [parent__locode__value, locode__value]
+    attributes:
+      - name: locode
+        kind: Text
+        optional: false
+        parameters:
+          min_length: 3
+          max_length: 3
+          regex: ^[A-Z]{3}$
+        description: UN/LOCODE
+        order_weight: 1050
+      - name: computed_name
+        kind: Text
+        read_only: true
+        optional: false
+        computed_attribute:
+          jinja2_template: '{{ name__value }}{% if state_province__value %}, {{ state_province__value }}{%
+            endif %}'
+          kind: Jinja2
+        order_weight: 1200
+      - name: state_province
+        kind: Text
+        label: State/Province
+        optional: true
+        description: State or province name
+        order_weight: 1300
+      - name: full_locode
+        kind: Text
+        label: Full LOCODE
+        read_only: true
+        optional: false
+        description: Combines country and city locode
+        computed_attribute:
+          jinja2_template: '{{ parent__locode__value }}-{{ locode__value }}'
+          kind: Jinja2
+        order_weight: 1400
+  - name: Site  # LocationSite
+    namespace: Location
+    inherit_from: [LocationGeneric]
+    include_in_menu: false
+    label: Site/Building
+    generate_profile: true
+    # generate_template: true
+    display_labels: [name__value]
+    order_by: [name__value]
+    parent: LocationCity
+    children: LocationRack
+    icon: ri:building-line
+    uniqueness_constraints:
+      - [locode__value]
+    human_friendly_id: [locode__value]
+    attributes:
+      - name: locode
+        label: LOCODE
+        kind: Text
+        optional: false
+        description: Combines country and city locode, with a unique identifier for
+          the building.
+        order_weight: 1050
+      - name: physical_address
+        kind: Text
+        optional: true
+        order_weight: 1500
+        description: Physical address of the site
+      - name: common_name
+        kind: Text
+        optional: true
+        order_weight: 1200
+        description: Common name for the site, used in human readable contexts
+      - name: facility_id
+        kind: Text
+        label: Facility ID
+        optional: true
+        description: A unique identifier for the site, used by owner
+        order_weight: 1300
+      - name: internal_id
+        kind: Number
+        unique: true
+        optional: false
+        description: A unique internal ID for the site
+        order_weight: 1100
+    relationships:
+      - name: owner
+        peer: OrganizationGeneric
+        optional: true
+        kind: Attribute
+        cardinality: one
+        order_weight: 1250
+      - name: devices
+        identifier: site__devices
+        cardinality: many
+        peer: DcimDevice
+        kind: Component
+        optional: true
+  - name: Rack  # LocationRack
+    namespace: Location
+    include_in_menu: false
+    description: A Rack represents a physical two- or four-post equipment rack in
+      which devices can be installed
+    label: Rack
+    icon: clarity:rack-server-solid
+    generate_profile: true
+    generate_template: true
+    inherit_from:
+      - LocationGeneric
+      - CoreArtifactTarget
+    parent: LocationSite
+    children: ''
+    uniqueness_constraints:
+      - [parent, name__value]
+    human_friendly_id: [parent__locode__value, name__value]
+    order_by: [parent__locode__value, name__value]
+    display_labels: [computed_name__value]
+    attributes:
+      - name: computed_name
+        kind: Text
+        computed_attribute:
+          jinja2_template: '{{parent__locode__value}} {{name__value}}'
+          kind: Jinja2
+        read_only: true
+        optional: false
+        order_weight: 1050
+      - name: height
+        kind: Number
+        parameters:
+          min_value: 1
+          max_value: 48
+        label: Height (U)
+      - name: width
+        label: Width (inches)
+        order_weight: 1400
+        optional: false
+        kind: Dropdown
+        choices:
+          - name: '10'
+            label: 10 inches
+            color: '#E6E6FA'  # lavender
+          - name: '19'
+            label: 19 inches
+            color: '#E6E6FA'  # lavender
+          - name: '21'
+            label: 21 inches
+            color: '#E6E6FA'  # lavender
+          - name: '23'
+            label: 23 inches
+            color: '#E6E6FA'  # lavender
+        default_value: '19'
+      - name: rack_type
+        label: Rack Type
+        description: Rack type, e.g. 2-post, 4-post, wall-mount
+        order_weight: 1450
+        kind: Dropdown
+        choices:
+          - name: 2-post-frame
+            label: 2-post frame
+            color: '#E6E6FA'  # lavender
+          - name: 4-post-frame
+            label: 4-post frame
+            color: '#E6E6FA'  # lavender
+          - name: 4-post-cabinet
+            label: 4-post cabinet
+            color: '#E6E6FA'  # lavender
+          - name: wall-mounted-frame
+            label: Wall-mounted frame
+            color: '#E6E6FA'  # lavender
+          - name: wall-mounted-frame-vertical
+            label: Wall-mounted frame (vertical)
+            color: '#E6E6FA'  # lavender
+          - name: wall-mounted-cabinet
+            label: Wall-mounted cabinet
+            color: '#E6E6FA'  # lavender
+          - name: wall-mounted-cabinet-vertical
+            label: Wall-mounted cabinet (vertical)
+            color: '#E6E6FA'  # lavender
+        default_value: 4-post-cabinet
+      - name: facility_id
+        label: Facility ID
+        kind: Text
+        optional: true
+        description: A unique identifier for the site, used by owner
+        order_weight: 1300
+      - name: status
+        kind: Dropdown
+        choices:
+          - name: active
+            label: Active
+            description: Functional and ready for production
+            color: '#009933'
+          - name: planned
+            label: Planned
+            description: Not physically present yet
+            color: '#cc66ff'
+        default_value: active
+    relationships:
+      - name: devices
+        peer: DcimDevice
+        optional: true
+        cardinality: many
+        kind: Generic
+        identifier: rack__devices
+        # common_parent: site

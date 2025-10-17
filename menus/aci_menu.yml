@@ -1,0 +1,72 @@
+---
+apiVersion: infrahub.app/v1
+kind: Menu
+spec:
+  data:
+    # ACI Fabric Menu
+    - namespace: Aci
+      name: ACIFabricMenu
+      label: ACI Fabric
+      icon: mdi:web
+      children:
+        data:
+          # VRF Section
+          - name: VRFMenu
+            namespace: Ipam
+            label: VRFs
+            icon: mdi:cloud-outline
+            kind: InfraVRFGlobal
+
+          # VLAN Section
+          - name: VLANMenu
+            namespace: Ipam
+            label: VLANs
+            icon: mdi:lan-pending
+            kind: IpamVLAN
+
+          # VPC Domain Section
+          - namespace: Aci
+            name: VpcDomainMenu
+            label: VPC Domains
+            icon: mdi:domain
+            children:
+              data:
+                - namespace: Aci
+                  name: VpcDomain
+                  label: VPC Domain
+                  kind: AciVpcDomain
+                  icon: mdi:domain
+                - namespace: Aci
+                  name: VpcInterfaceMenu
+                  label: VPC Interfaces
+                  icon: mdi:ethernet
+                  children:
+                    data:
+                      - namespace: Aci
+                        name: VpcInterfacePair
+                        label: VPC Pair Interface
+                        kind: AciVpcInterfacePair
+                        icon: mdi:ethernet-cable
+                      - namespace: Aci
+                        name: VpcInterfaceSingle
+                        label: VPC Single Interface
+                        kind: AciVpcInterfaceSingle
+                        icon: mdi:ethernet
+
+          # Bridge Domain & EPG Section
+          - namespace: Aci
+            name: BridgeDomainMenu
+            label: Bridge Domains & EPGs
+            icon: mdi:bridge
+            children:
+              data:
+                - namespace: Aci
+                  name: BridgeDomain
+                  label: Bridge Domain
+                  kind: AciBridgeDomain
+                  icon: mdi:bridge
+                - namespace: Aci
+                  name: EndpointGroup
+                  label: Endpoint Groups (EPG)
+                  kind: AciEndpointGroup
+                  icon: mdi:group

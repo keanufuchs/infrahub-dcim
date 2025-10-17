@@ -1,0 +1,33 @@
+---
+# yaml-language-server: $schema=https://schema.infrahub.app/infrahub/schema/latest.json
+version: "1.0"
+
+generics: []
+nodes:
+  - name: VRFGlobal  # InfraVRFGlobal
+    namespace: Infra
+    description: Global VRF definition, used to link device instances and store global attributes.
+    include_in_menu: false
+    uniqueness_constraints:
+      - [name__value]
+      - [vrf_id__value]
+    human_friendly_id: [name__value]
+    display_labels: [name__value, vrf_id__value]
+    attributes:
+      - name: name
+        kind: Text
+        description: The VRF name.
+        order_weight: 1000
+      - name: description
+        kind: Text
+        optional: true
+        description: A description of the VRF.
+        order_weight: 1100
+      - name: vrf_id
+        kind: NumberPool
+        parameters:
+          start_range: 100
+          end_range: 9999
+        description: Global VRF ID, used for MPLS and other protocols.
+        optional: false
+        read_only: true
